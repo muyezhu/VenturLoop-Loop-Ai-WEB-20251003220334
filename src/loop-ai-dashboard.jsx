@@ -40,6 +40,7 @@ import {
 } from "@/components/ui/dropdown-menu.jsx"
 import { AppDownloadModal } from "./components/app-download-modal.jsx"
 import LoginModal from "./components/modals/LoginModal.jsx";
+import MyBookmarksModal from "./components/modals/MyBookmarksModal.jsx";
 import { BuyLimitModal } from "./components/buy-limit-modal.jsx"
 import { NeedHelpModal } from "./components/need-help-modal.jsx"
 
@@ -53,6 +54,7 @@ export default function Component() {
   const [isInputFocused, setIsInputFocused] = useState(false)
   const [showDownloadModal, setShowDownloadModal] = useState(false)
   const [showLoginModal, setShowLoginModal] = useState(false);
+  const [showBookmarksModal, setShowBookmarksModal] = useState(false);
   const [showBuyLimitModal, setShowBuyLimitModal] = useState(false)
   const [showNeedHelpModal, setShowNeedHelpModal] = useState(false)
   const inputRef = useRef(null)
@@ -170,6 +172,10 @@ export default function Component() {
   const handleNeedHelp = useCallback(() => {
     setShowNeedHelpModal(true)
   }, [setShowNeedHelpModal])
+
+  const handleOpenBookmarks = useCallback(() => {
+    setShowBookmarksModal(true);
+  }, []);
 
   // Sample data for the "Latest Tasks" list in the sidebar.
   const tasks = [
@@ -396,7 +402,7 @@ export default function Component() {
                   <Bell className="w-4 h-4 text-blue-500" />
                   <span>Updates</span>
                 </DropdownMenuItem>
-                <DropdownMenuItem className="flex items-center gap-2 text-sm">
+                <DropdownMenuItem onClick={handleOpenBookmarks} className="flex items-center gap-2 text-sm">
                   <Bookmark className="w-4 h-4 text-gray-500" />
                   <span>My Bookmarks</span>
                 </DropdownMenuItem>
@@ -749,6 +755,15 @@ export default function Component() {
 
       {/* Need Help Modal */}
       <NeedHelpModal isOpen={showNeedHelpModal} onClose={() => setShowNeedHelpModal(false)} />
+
+      {/* My Bookmarks Modal */}
+      <MyBookmarksModal
+        isOpen={showBookmarksModal}
+        onClose={() => setShowBookmarksModal(false)}
+        bookmarkedFounders={[]}
+        bookmarkedInvestors={[]}
+        savedProjects={[]}
+      />
     </div>
   )
 }
