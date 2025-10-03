@@ -40,6 +40,7 @@ import {
 } from "@/components/ui/dropdown-menu.jsx"
 import { AppDownloadModal } from "./components/app-download-modal.jsx"
 import LoginModal from "./components/modals/LoginModal.jsx";
+import MyBookmarksModal from "./components/modals/MyBookmarksModal.jsx";
 import { BuyLimitModal } from "./components/buy-limit-modal.jsx"
 import { NeedHelpModal } from "./components/need-help-modal.jsx"
 
@@ -55,6 +56,7 @@ export default function Component() {
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [showBuyLimitModal, setShowBuyLimitModal] = useState(false)
   const [showNeedHelpModal, setShowNeedHelpModal] = useState(false)
+  const [showMyBookmarksModal, setShowMyBookmarksModal] = useState(false)
   const inputRef = useRef(null)
   const inputContainerRef = useRef(null)
   const [selectedAgent, setSelectedAgent] = useState("Loop Pro")
@@ -171,6 +173,10 @@ export default function Component() {
     setShowNeedHelpModal(true)
   }, [setShowNeedHelpModal])
 
+  const handleOpenBookmarks = useCallback(() => {
+    setShowMyBookmarksModal(true)
+  }, [])
+
   // Sample data for the "Latest Tasks" list in the sidebar.
   const tasks = [
     {
@@ -198,6 +204,117 @@ export default function Component() {
       title: "Video Script Intros",
       description: "Hi, I'm [insert name here], and I'm on my way to Prague, one of the most beautiful...",
       time: "15 Oct",
+    },
+  ]
+
+  const bookmarkedFounders = [
+    {
+      id: 1,
+      name: "Avery Johnson",
+      title: "Technical Co-Founder",
+      startup: "NeuroLoop AI",
+      focusArea: "Responsible AI infrastructure",
+      summary: "Leading product and engineering for privacy-first AI tooling designed for regulated industries.",
+      location: "San Francisco, CA",
+      tags: ["AI", "DevTools", "Seed"],
+    },
+    {
+      id: 2,
+      name: "Mina Alvarez",
+      title: "Growth Co-Founder",
+      startup: "Orbit Commerce",
+      focusArea: "Commerce automation",
+      summary: "Bootstrapped Orbit from idea to $120k MRR in 18 months by building a data-first sales engine.",
+      location: "Austin, TX",
+      tags: ["Ecommerce", "Go-To-Market", "Series A"],
+    },
+    {
+      id: 3,
+      name: "Leo Martins",
+      title: "Product Designer",
+      startup: "Pulse Labs",
+      focusArea: "Healthcare AI",
+      summary: "Designs patient-centric workflows that blend clinical accuracy with delightful product experiences.",
+      location: "Toronto, Canada",
+      tags: ["HealthTech", "Design", "UX"],
+    },
+  ]
+
+  const bookmarkedInvestors = [
+    {
+      id: 1,
+      name: "Priya Desai",
+      role: "Partner",
+      firm: "Elevate Ventures",
+      location: "New York, NY",
+      strategy: "Seed - Series A • Future of Work",
+      summary: "Backs product-led teams building workflow automation across enterprise verticals.",
+      focus: ["Future of Work", "AI", "SaaS"],
+      chequeSize: "$250k - $1.2M",
+    },
+    {
+      id: 2,
+      name: "Hiro Tanaka",
+      role: "Managing Director",
+      firm: "Northstar Capital",
+      location: "Singapore",
+      strategy: "Global expansion • Series A/B",
+      summary: "Supports founders with APAC go-to-market strategy and strategic corporate partnerships.",
+      focus: ["Fintech", "Climate", "Platform"],
+      chequeSize: "$500k - $2.5M",
+    },
+    {
+      id: 3,
+      name: "Amelia Brooks",
+      role: "Principal",
+      firm: "Horizon Collective",
+      location: "London, UK",
+      strategy: "Pre-seed • Community-driven products",
+      summary: "Helps mission-driven founders craft standout narratives and build early operator networks.",
+      focus: ["Consumer", "Web3", "Marketplace"],
+      chequeSize: "$150k - $600k",
+    },
+  ]
+
+  const savedProjects = [
+    {
+      id: 1,
+      name: "Orbital Analytics",
+      category: "AI Infrastructure",
+      description: "Composable observability layer for AI agents with production-grade privacy controls.",
+      updated: "2 days ago",
+      metrics: [
+        { label: "Stage", value: "Seed" },
+        { label: "Traction", value: "$48k MRR" },
+        { label: "Team", value: "12 people" },
+      ],
+      tags: ["B2B", "Security", "Data"],
+    },
+    {
+      id: 2,
+      name: "Flux Mobility",
+      category: "Climate Tech",
+      description: "Fleet electrification OS that optimizes routing, charging, and financing in one platform.",
+      updated: "5 days ago",
+      metrics: [
+        { label: "Stage", value: "Series A" },
+        { label: "Revenue", value: "$1.8M ARR" },
+        { label: "Markets", value: "US, EU" },
+      ],
+      tags: ["Logistics", "Sustainability", "Mobility"],
+    },
+    {
+      id: 3,
+      name: "Nova Clinics",
+      category: "Digital Health",
+      description: "Virtual-first specialty clinics that combine AI triage with human care teams.",
+      updated: "1 week ago",
+      metrics: [
+        { label: "Stage", value: "Pre-Seed" },
+        { label: "Waitlist", value: "4.2k patients" },
+        { label: "Launch", value: "Q2 2025" },
+      ],
+      tags: ["Healthcare", "AI", "DTC"],
     },
   ]
 
@@ -345,7 +462,7 @@ export default function Component() {
                   <span>Updates</span>
                   <ChevronRight className="w-4 h-4 ml-auto" />
                 </DropdownMenuItem>
-                <DropdownMenuItem className="flex items-center gap-3 text-sm py-2">
+                <DropdownMenuItem onClick={handleOpenBookmarks} className="flex items-center gap-3 text-sm py-2">
                   <div className="w-4 h-4 bg-gray-100 dark:bg-zinc-700 rounded flex items-center justify-center">
                     <div className="w-2 h-2 bg-gray-400 rounded"></div>
                   </div>
@@ -396,7 +513,7 @@ export default function Component() {
                   <Bell className="w-4 h-4 text-blue-500" />
                   <span>Updates</span>
                 </DropdownMenuItem>
-                <DropdownMenuItem className="flex items-center gap-2 text-sm">
+                <DropdownMenuItem onClick={handleOpenBookmarks} className="flex items-center gap-2 text-sm">
                   <Bookmark className="w-4 h-4 text-gray-500" />
                   <span>My Bookmarks</span>
                 </DropdownMenuItem>
@@ -733,6 +850,14 @@ export default function Component() {
           )}
         </div>
       </div>
+
+      <MyBookmarksModal
+        isOpen={showMyBookmarksModal}
+        onClose={() => setShowMyBookmarksModal(false)}
+        founders={bookmarkedFounders}
+        investors={bookmarkedInvestors}
+        projects={savedProjects}
+      />
 
       {/* App Download Modal */}
       <AppDownloadModal isOpen={showDownloadModal} onClose={() => setShowDownloadModal(false)} />
